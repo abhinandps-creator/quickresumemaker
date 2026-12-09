@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {ArrowDown,ArrowUp,Check,Download,FileJson,Plus,Printer,Trash2,Upload} from 'lucide-react';
-import {compressToEncodedURIComponent,decompressFromEncodedURIComponent} from 'lz-string';
+import LZString from 'lz-string';
 import ResumePreview from './ResumePreview';
 import {createResume,regions} from '../lib/defaults';
 import {listResumes,saveResume} from '../lib/storage';
@@ -23,11 +23,11 @@ export default function ResumeEditor(){
  const update=<K extends keyof ResumeData>(key:K,value:ResumeData[K])=>setData(d=>({...d,[key]:value}));
  const field=(title:string,value:string,onChange:(v:string)=>void,placeholder='')=><label className="block"><span className={lab}>{title}</span><input className={cls} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/></label>;
  const area=(title:string,value:string,onChange:(v:string)=>void)=><label className="block"><span className={lab}>{title}</span><textarea className={cls+' min-h-28 resize-y'} value={value} onChange={e=>onChange(e.target.value)}/></label>;
- useEffect(()=>{listResumes().then(setDrafts);const hash=location.hash.slice(1);if(hash.startsWith('r=')){try{const raw=decompressFromEncodedURIComponent(hash.slice(2));if(raw){setData(JSON.parse(raw));setNotice('Shared resume loaded from URL.');}}catch{setNotice('Invalid share link.');}}},[]);
+ useEffect(()=>{listResumes().then(setDrafts);const hash=location.hash.slice(1);if(hash.startsWith('r=')){try{const raw=LZString.decompressFromEncodedURIComponent(hash.slice(2));if(raw){setData(JSON.parse(raw));setNotice('Shared resume loaded from URL.');}}catch{setNotice('Invalid share link.');}}},[]);
  useEffect(()=>{const t=window.setTimeout(()=>saveResume(data).then(()=>setSaved(true)).catch(()=>setSaved(false)),700);return()=>clearTimeout(t);},[data]);
  const exportJSON=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='resume-data.json';a.click();URL.revokeObjectURL(u);};
  const importJSON=async(file?:File)=>{if(!file)return;try{const d=JSON.parse(await file.text()) as ResumeData;if(!d.fullName||!Array.isArray(d.experience)||!Array.isArray(d.education))throw Error();setData({...createResume(d.region||'US'),...d});setNotice('Resume imported.');}catch{setNotice('Could not import this JSON file.');}};
- const share=async()=>{const url=location.origin+location.pathname+'#r='+compressToEncodedURIComponent(JSON.stringify(data));try{await navigator.clipboard.writeText(url);setNotice('Share link copied. Anyone with the link can read its resume data.');}catch{prompt('Copy share link',url);}};
+ const share=async()=>{const url=location.origin+location.pathname+'#r='+LZString.compressToEncodedURIComponent(JSON.stringify(data));try{await navigator.clipboard.writeText(url);setNotice('Share link copied. Anyone with the link can read its resume data.');}catch{prompt('Copy share link',url);}};
  const addExperience=()=>update('experience',[...data.experience,{id:uid(),company:'',role:'',location:'',start:'',end:'',current:false,bullets:''}]);
  const addEducation=()=>update('education',[...data.education,{id:uid(),school:'',degree:'',location:'',start:'',end:'',score:'',details:''}]);
  const addProject=()=>update('projects',[...data.projects,{id:uid(),name:'',link:'',details:''}]);
