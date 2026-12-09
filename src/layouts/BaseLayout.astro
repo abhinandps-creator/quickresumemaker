@@ -1,0 +1,6 @@
+---
+import '../styles/global.css';
+const {title='Free Resume & CV Maker | QuickResumeMaker',description='Create an ATS-friendly resume for your region. Private, free, and no account required.'}=Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="generator" content={Astro.generator}/><meta name="description" content={description}/><meta name="theme-color" content="#f7f8fc"/><link rel="canonical" href={Astro.url.href}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><title>{title}</title><script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:'QuickResumeMaker',url:'https://quickresumemaker.online',applicationCategory:'BusinessApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},description})}/></head><body><slot/></body></html>
