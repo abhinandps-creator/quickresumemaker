@@ -2,4 +2,4 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root{color-scheme:light;font-family:'DM Sans',sans-serif}html{scroll-behavior:smooth}body{margin:0;background:#f7f8fc;color:#14213d}button,input,textarea,select{font:inherit}::selection{background:#c7d2fe;color:#1e1b4b}@media print{@page{margin:14mm}body{background:white!important}.no-print{display:none!important}}
+:root{color-scheme:light;font-family:'DM Sans',sans-serif}html{scroll-behavior:smooth}body{margin:0;background:#f7f8fc;color:#14213d}button,input,textarea,select{font:inherit}::selection{background:#c7d2fe;color:#1e1b4b}@media print{@page{margin:10mm}body{background:white!important}.no-print{display:none!important}.resume-paper{box-shadow:none!important;margin:0 auto!important;max-width:100%!important;min-height:0!important;break-after:auto;page-break-after:auto}#resume-to-print{width:100%}a{color:inherit;text-decoration:none}}
