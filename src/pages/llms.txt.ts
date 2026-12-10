@@ -1,4 +1,6 @@
-# QuickResumeMaker
+import type { APIRoute } from 'astro';
+
+const content = `# QuickResumeMaker
 
 > QuickResumeMaker is a free, privacy-first resume builder and job-search toolkit. It runs primarily in the user's browser and does not require an account, resume upload service, or generative-AI API.
 
@@ -39,3 +41,11 @@ Resume drafts and job-tracker entries are stored in browser storage on the user'
 - [Contact and support](https://quickresumemaker.online/contact/)
 - [XML sitemap](https://quickresumemaker.online/sitemap.xml)
 - [Robots policy](https://quickresumemaker.online/robots.txt)
+`;
+
+export const GET: APIRoute = () => new Response(content, {
+  headers: {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=3600'
+  }
+});
