@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Calculator, CheckCircle2, ClipboardList } from 'lucide-react';
 
 const questions = [
@@ -23,7 +23,8 @@ export default function CareerTools() {
   const [start, setStart] = useState('2020-01-01');
   const [end, setEnd] = useState(new Date().toISOString().slice(0,10));
   const [question, setQuestion] = useState(questions[0].prompt);
-  const [star, setStar] = useState(() => { try { return JSON.parse(localStorage.getItem(KEY) || '{"situation":"","task":"","action":"","result":""}'); } catch { return { situation:'', task:'', action:'', result:'' }; } });
+  const [star, setStar] = useState({ situation:'', task:'', action:'', result:'' });
+  useEffect(() => { const saved = localStorage.getItem(KEY); if (saved) { try { setStar(JSON.parse(saved)); } catch { /* keep empty draft */ } } }, []);
   const [done, setDone] = useState<string[]>([]);
   const monthly = useMemo(() => Math.max(0, Number(salary) || 0) * (1 - Math.min(100, Math.max(0, Number(tax) || 0)) / 100) / 12, [salary,tax]);
   const months = useMemo(() => {
