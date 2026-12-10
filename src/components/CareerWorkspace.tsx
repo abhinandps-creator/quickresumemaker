@@ -5,7 +5,7 @@ type Status = 'Saved' | 'Applied' | 'Screening' | 'Interview' | 'Offer' | 'Rejec
 type Application = { id: string; company: string; role: string; location: string; url: string; date: string; status: Status; interviewDate: string; notes: string; };
 const KEY = 'quickresume-applications-v1';
 const statuses: Status[] = ['Saved', 'Applied', 'Screening', 'Interview', 'Offer', 'Rejected'];
-const empty = (): Application => ({ id: crypto.randomUUID(), company: '', role: '', location: '', url: '', date: new Date().toISOString().slice(0, 10), status: 'Saved', interviewDate: '', notes: '' });
+const empty = (): Application => ({ id: globalThis.crypto?.randomUUID?.() ?? String(Date.now()), company: '', role: '', location: '', url: '', date: new Date().toISOString().slice(0, 10), status: 'Saved', interviewDate: '', notes: '' });
 
 export default function CareerWorkspace() {
   const [items, setItems] = useState<Application[]>([]);
@@ -25,7 +25,7 @@ export default function CareerWorkspace() {
   };
   const count = (status: Status) => items.filter(item => item.status === status).length;
   return <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><a href="/" className="text-xs font-bold uppercase tracking-widest text-indigo-600">QuickResumeMaker</a><h1 className="mt-2 text-3xl font-extrabold">Career workspace</h1><p className="mt-1 text-sm text-slate-500">Track applications and prepare for interviews. Data stays in this browser.</p></div><button onClick={exportCsv} disabled={!items.length} className="rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold disabled:opacity-40"><Download size={15} className="mr-1 inline"/>Export CSV</button></header>
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-3"><div><a href="/" className="text-xs font-bold uppercase tracking-widest text-indigo-600">QuickResumeMaker</a><h1 className="mt-2 text-3xl font-extrabold">Career workspace</h1><p className="mt-1 text-sm text-slate-500">Track applications and prepare for interviews. Data stays in this browser.</p></div><a href="/career-tools/" className="rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold">Interview & career tools</a><button onClick={exportCsv} disabled={!items.length} className="rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold disabled:opacity-40"><Download size={15} className="mr-1 inline"/>Export CSV</button></header>
     <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{statuses.map(status => <div key={status} className="rounded-2xl border bg-white p-4"><p className="text-xs text-slate-500">{status}</p><p className="mt-1 text-2xl font-extrabold">{count(status)}</p></div>)}</div>
     <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
       <form onSubmit={save} className="h-fit space-y-3 rounded-2xl border bg-white p-5 shadow-sm"><h2 className="font-bold">{items.some(item => item.id === form.id) ? 'Edit application' : 'Add application'}</h2>
