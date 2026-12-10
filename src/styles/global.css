@@ -8,8 +8,8 @@ body{margin:0;background:#f7f8fc;color:#14213d}
 button,input,textarea,select{font:inherit}
 ::selection{background:#c7d2fe;color:#1e1b4b}
 
-/* Zero page margins prevent browser-added date, document title, URL and page-number
-   headers/footers from occupying the printed page area in Chromium-based browsers. */
+/* Zero page margins suppress browser-generated print headers/footers in browsers
+   that honor website @page rules. Browser print settings may override this. */
 @page{size:auto;margin:0!important}
 @page resume-a4{size:A4;margin:0!important}
 @page resume-letter{size:Letter;margin:0!important}
