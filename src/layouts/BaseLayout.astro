@@ -1,9 +1,32 @@
 ---
 import '../styles/global.css';
 const {
-  title = 'Free Resume & CV Maker | QuickResumeMaker',
-  description = 'Create an ATS-friendly resume for your region. Private, free, and no account required.'
+  title = 'QuickResumeMaker | Free, Private Resume Builder',
+  description = 'Build an ATS-friendly resume, compare it with job descriptions, and organize your job search. Free browser-based tools with privacy-first design.'
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://quickresumemaker.online').href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'QuickResumeMaker',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any',
+  url: 'https://quickresumemaker.online/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: {
+    '@type': 'Person',
+    name: 'Abhinand PS',
+    jobTitle: 'AI Expert & Software Developer'
+  },
+  featureList: [
+    'Browser-based resume builder',
+    'Private ATS-style resume and job description comparison',
+    'Local resume import and export',
+    'Private job application tracker',
+    'Offline career tools'
+  ]
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -12,10 +35,22 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta name="author" content="Abhinand PS" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f7f8fc" />
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="QuickResumeMaker" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', async () => {
@@ -24,22 +59,16 @@ const {
               scope: '/',
               updateViaCache: 'none'
             });
-
-            // Check the deployed worker on every page load instead of trusting
-            // the browser's HTTP cache for the service-worker script.
             registration.update().catch(() => {});
-
             let refreshing = false;
             navigator.serviceWorker.addEventListener('controllerchange', () => {
               if (refreshing) return;
               refreshing = true;
               window.location.reload();
             });
-
             registration.addEventListener('updatefound', () => {
               const installing = registration.installing;
               if (!installing) return;
-
               installing.addEventListener('statechange', () => {
                 if (installing.state === 'installed' && navigator.serviceWorker.controller) {
                   installing.postMessage({ type: 'SKIP_WAITING' });
@@ -52,19 +81,29 @@ const {
         });
       }
     </script>
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'QuickResumeMaker',
-      url: 'https://quickresumemaker.online',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      description
-    })} />
   </head>
   <body>
     <slot />
+    <footer class="border-t border-slate-200 bg-white px-5 py-10 text-slate-600">
+      <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-[1.3fr_1fr]">
+        <div>
+          <a href="/" class="text-lg font-black tracking-tight text-slate-900">Quick<span class="text-indigo-600">Resume</span>Maker</a>
+          <p class="mt-2 max-w-md text-sm leading-6">Free, private, browser-based resume and career tools. Your resume stays on your device unless you choose to export or share it.</p>
+          <p class="mt-4 text-sm font-semibold text-slate-800">Built by <a class="text-indigo-700 hover:underline" href="/about/">Abhinand PS</a> · AI Expert &amp; Software Developer · In love with technology.</p>
+        </div>
+        <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:justify-self-end">
+          <a class="hover:text-indigo-700" href="/builder/">Resume builder</a>
+          <a class="hover:text-indigo-700" href="/ats-checker/">ATS checker</a>
+          <a class="hover:text-indigo-700" href="/import/">Import resume</a>
+          <a class="hover:text-indigo-700" href="/workspace/">Job tracker</a>
+          <a class="hover:text-indigo-700" href="/career-tools/">Career tools</a>
+          <a class="hover:text-indigo-700" href="/about/">About</a>
+          <a class="hover:text-indigo-700" href="/privacy/">Privacy</a>
+          <a class="hover:text-indigo-700" href="/terms/">Terms</a>
+          <a class="hover:text-indigo-700" href="/contact/">Contact</a>
+        </nav>
+      </div>
+      <p class="mx-auto mt-8 max-w-7xl border-t border-slate-100 pt-5 text-xs">© {new Date().getFullYear()} QuickResumeMaker. Free tools for job seekers worldwide.</p>
+    </footer>
   </body>
 </html>

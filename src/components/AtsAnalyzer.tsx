@@ -17,8 +17,9 @@ export default function AtsAnalyzer(){
   const lengthScore=words>=250&&words<=1000?100:words>=150&&words<=1300?75:words>=80?50:20;
   const achievement=Math.min(100,Math.round((Math.min(bullets,6)/6)*55+(Math.min(metrics,5)/5)*45));
   const readability=Math.min(100,Math.round(lengthScore*.45+Math.min(55,bullets*9)));
-  const score=Math.round(contact*.2+sectionScore*.3+achievement*.25+readability*.25);
-  return {score,contact,sectionScore,achievement,readability,present,missing:sections.filter(x=>!present.includes(x.label)).map(x=>x.label),email,phone,linkedin,bullets,metrics,words};
+  const formatting=Math.min(100,Math.round((Math.min(bullets,6)/6)*60+(resume.split('\n').filter(line=>line.trim()).length>5?40:20)));
+  const score=Math.round(contact*.15+sectionScore*.25+achievement*.25+readability*.15+formatting*.2);
+  return {score,contact,sectionScore,achievement,readability,formatting,present,missing:sections.filter(x=>!present.includes(x.label)).map(x=>x.label),email,phone,linkedin,bullets,metrics,words};
  },[resume]);
  const result=useMemo(()=>{
   const rt=terms(resume),jt=terms(job),matched=jt.filter(t=>rt.includes(t)),missing=jt.filter(t=>!rt.includes(t));

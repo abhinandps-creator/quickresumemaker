@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Privacy Policy | QuickResumeMaker" description="Understand how QuickResumeMaker handles resume text, browser storage, imports, exports, and share links.">
+<main class="mx-auto max-w-3xl px-5 py-16">
+  <p class="text-sm font-bold uppercase tracking-widest text-indigo-600">Privacy</p>
+  <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-900">Privacy policy</h1>
+  <p class="mt-4 text-sm text-slate-500">Last updated: December 10, 2026</p>
+  <p class="mt-6 leading-7 text-slate-600">QuickResumeMaker is designed to process resume and job-search information locally in your browser. The core application does not require an account and does not send resume content to a resume-processing backend or generative-AI service.</p>
+  <h2 class="mt-8 text-xl font-extrabold">Browser storage</h2>
+  <p class="mt-2 leading-7 text-slate-600">Resume drafts and job-tracker entries may be saved in browser storage such as IndexedDB or localStorage so they remain available on the same browser. Clearing site data can permanently remove this information. Export a backup before clearing browser storage or changing devices.</p>
+  <h2 class="mt-8 text-xl font-extrabold">Files and exports</h2>
+  <p class="mt-2 leading-7 text-slate-600">When you choose a file to import, supported text extraction happens locally in your browser. When you export a resume, the file is generated on your device. Do not upload or share documents containing information you do not want others to see.</p>
+  <h2 class="mt-8 text-xl font-extrabold">Share links</h2>
+  <p class="mt-2 leading-7 text-slate-600">If you create a resume share link, resume information is encoded in that URL. Anyone who receives the link may be able to access its contents. Share it only with people you trust.</p>
+  <h2 class="mt-8 text-xl font-extrabold">Hosting and third parties</h2>
+  <p class="mt-2 leading-7 text-slate-600">The website is delivered by its hosting provider, which may process standard technical request data such as IP address, browser details, and request logs under its own policies. This project does not intentionally transmit resume text as part of normal local analysis.</p>
+  <h2 class="mt-8 text-xl font-extrabold">Your choices</h2>
+  <p class="mt-2 leading-7 text-slate-600">You can avoid entering personal details, export your work, and clear browser-stored data through your browser's site settings. Check your backups before removing site data.</p>
+  <p class="mt-8 text-sm leading-6 text-slate-500">This page is a plain-language product privacy summary, not legal advice. Hosting, analytics, or third-party integrations added in the future may require this policy to be updated.</p>
+</main>
+</BaseLayout>
