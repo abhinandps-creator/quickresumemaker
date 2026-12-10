@@ -1,0 +1,10 @@
+{
+  "name": "QuickResumeMaker",
+  "short_name": "QuickResume",
+  "description": "Private, offline-first resume and career workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#4f46e5",
+  "icons": []
+}
