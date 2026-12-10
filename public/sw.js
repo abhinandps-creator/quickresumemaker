@@ -1,5 +1,5 @@
-const CACHE = 'quickresume-static-v1';
-const APP_SHELL = ['/', '/builder/', '/workspace/', '/manifest.webmanifest'];
+const CACHE = 'quickresume-static-v2';
+const APP_SHELL = ['/', '/builder/', '/import/', '/workspace/', '/career-tools/', '/manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
