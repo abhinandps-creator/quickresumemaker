@@ -58,12 +58,23 @@ export default function ResumeEditor(){
  const printResume=()=>{
   const resume=document.getElementById('resume-to-print');
   if(!resume){setNotice('Open the Preview tab before printing your resume.');return;}
-  const cleanup=()=>document.body.classList.remove('resume-print-mode');
+  const previousTitle=document.title;
+  let fallbackTimer=0;
+  const cleanup=()=>{
+   document.body.classList.remove('resume-print-mode');
+   document.title=previousTitle;
+   window.clearTimeout(fallbackTimer);
+   window.removeEventListener('afterprint',cleanup);
+  };
+  // A blank title avoids a browser title in print headers where the browser
+  // honors the page's zero-margin print stylesheet. Browser-owned headers and
+  // footers can still be controlled only in the browser's print settings.
+  document.title='';
   document.body.classList.add('resume-print-mode');
   window.addEventListener('afterprint',cleanup,{once:true});
-  // Wait for the preview and its styles to finish painting before opening print.
+  fallbackTimer=window.setTimeout(cleanup,120000);
+  // Let React layout and print styles settle before opening the native dialog.
   window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.print()));
-  window.setTimeout(cleanup,120000);
  };
  const downloadText=(name:string,content:string)=>{
   const u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
@@ -98,7 +109,7 @@ export default function ResumeEditor(){
     <div className="mt-7 flex items-center justify-between border-t pt-4"><span className="text-xs text-slate-400">Changes save automatically.</span><button onClick={()=>setTab('preview')} className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white">Preview resume →</button></div>
    </section>
   </div>}
-  {tab==='preview'&&<div className="space-y-4"><div className="no-print flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Live resume preview</h2><p className="text-xs text-slate-500">Letter: US / UK / Canada · A4: EU / DACH / India / APAC / Middle East (set page size in print dialog).</p></div><div className="flex gap-2"><button onClick={share} className="rounded-xl border bg-white px-3 py-2 text-sm font-semibold">Share link</button><button onClick={printResume} className="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white"><Printer size={15} className="mr-1 inline"/>Print / PDF</button></div></div><div id="resume-to-print" className={data.pageSize==='A4'?'print-a4':'print-letter'}><ResumePreview data={data}/></div></div>}
+  {tab==='preview'&&<div className="space-y-4"><div className="no-print flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Live resume preview</h2><p className="text-xs text-slate-500">Letter: US / UK / Canada · A4: EU / DACH / India / APAC / Middle East.</p><p className="mt-1 text-xs text-amber-700">If your PDF still shows a date, URL or page number, turn off “Headers and footers” in the browser print dialog. Browser settings can override website print styles.</p></div><div className="flex gap-2"><button onClick={share} className="rounded-xl border bg-white px-3 py-2 text-sm font-semibold">Share link</button><button onClick={printResume} className="rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white"><Printer size={15} className="mr-1 inline"/>Print / PDF</button></div></div><div id="resume-to-print" className={data.pageSize==='A4'?'print-a4':'print-letter'}><ResumePreview data={data}/></div></div>}
   {tab==='ats'&&<div className="rounded-2xl border bg-white p-5 shadow-sm sm:p-7"><div className="mb-4 flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-bold">ATS X-Ray</h2><p className="text-sm text-slate-500">Linear text preview without visual styling.</p></div><button onClick={()=>navigator.clipboard.writeText(textForATS)} className="rounded-xl border px-3 py-2 text-sm font-semibold">Copy text</button></div><pre className="whitespace-pre-wrap break-words rounded-xl bg-slate-50 p-5 font-mono text-xs leading-6 text-slate-700">{textForATS}</pre><p className="mt-3 text-xs text-slate-400">Use standard headings, role-specific keywords and measurable achievements. ATS parsing varies by employer.</p></div>}
   {tab==='quality'&&<ResumeAuditPanel data={data}/>}
   {tab==='match'&&<div className="rounded-2xl border bg-white p-5 shadow-sm sm:p-7"><h2 className="text-lg font-bold">Job description match</h2><p className="mt-1 text-sm text-slate-500">A private, local keyword comparison. This is a writing aid, not an ATS score or hiring prediction.</p>{!data.jobDescription?.trim()?<p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm">Add a target job and paste its description in Edit → Target job.</p>:<><div className="mt-5 flex items-end gap-3"><strong className="text-4xl text-indigo-600">{jobTerms.length?Math.round(matchedTerms.length/jobTerms.length*100):0}%</strong><span className="pb-1 text-sm text-slate-500">of detected job-description terms appear in your resume text</span></div><div className="mt-3 h-3 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-600" style={{width:(jobTerms.length?matchedTerms.length/jobTerms.length*100:0)+'%'}}/></div><div className="mt-5 grid gap-4 sm:grid-cols-2"><div><h3 className="mb-2 text-sm font-bold">Terms found</h3><div className="flex flex-wrap gap-2">{matchedTerms.map(x=><span key={x} className="rounded-lg bg-emerald-50 px-2 py-1 text-xs text-emerald-700">{x}</span>)}</div></div><div><h3 className="mb-2 text-sm font-bold">Terms to consider</h3><div className="flex flex-wrap gap-2">{jobTerms.filter(x=>!resumeText.includes(x)).slice(0,60).map(x=><span key={x} className="rounded-lg bg-amber-50 px-2 py-1 text-xs text-amber-800">{x}</span>)}</div></div></div><p className="mt-5 text-xs text-slate-400">Only add keywords that truthfully describe your skills and experience. The analysis runs entirely in this browser.</p></>}</div>}
