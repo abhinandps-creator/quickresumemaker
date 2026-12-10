@@ -8,8 +8,11 @@ body{margin:0;background:#f7f8fc;color:#14213d}
 button,input,textarea,select{font:inherit}
 ::selection{background:#c7d2fe;color:#1e1b4b}
 
-@page resume-a4{size:A4;margin:0}
-@page resume-letter{size:Letter;margin:0}
+/* Zero page margins suppress browser-generated print headers/footers in browsers
+   that honor website @page rules. Browser print settings may override this. */
+@page{size:auto;margin:0!important}
+@page resume-a4{size:A4;margin:0!important}
+@page resume-letter{size:Letter;margin:0!important}
 
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important}
