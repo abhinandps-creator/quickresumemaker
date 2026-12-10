@@ -1,7 +1,29 @@
+# Dependencies
 node_modules/
+
+# Astro and build output
 dist/
 .astro/
+
+# Package manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+
+# Tool and test caches
+.coverage/
+coverage/
+.turbo/
+.vercel/
+.playwright/
+playwright-report/
+test-results/
+.eslintcache
+*.tsbuildinfo
+
+# Local environment and OS files
 .env
 .env.*
+!.env.example
 .DS_Store
 *.log
