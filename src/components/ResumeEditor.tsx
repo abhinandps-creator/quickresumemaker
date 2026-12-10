@@ -39,7 +39,11 @@ export default function ResumeEditor(){
  const redo=()=>{const next=historyFuture.current.pop();if(!next)return;historyPast.current.push(data);historySkip.current=true;setData(next);};
  const duplicateResume=()=>{const copy={...data,id:uid(),title:(data.title||data.fullName||'Resume')+' copy'};setData(copy);setNotice('A separate copy is ready to edit.');};
  const removeDraft=async(id:string)=>{await deleteResume(id);setDrafts(await listResumes());setNotice('Saved draft deleted from this browser.');};
- const exportJSON=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='resume-data.json';a.click();URL.revokeObjectURL(u);};
+ const exportJSON=()=>{
+  const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=u;a.download='resume-data.json';document.body.appendChild(a);a.click();a.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(u),1000);
+ };
  const importJSON=async(file?:File)=>{if(!file)return;try{const d=JSON.parse(await file.text()) as ResumeData;if(!d.fullName||!Array.isArray(d.experience)||!Array.isArray(d.education))throw Error();setData({...createResume(d.region||'US'),...d});setNotice('Resume imported.');}catch{setNotice('Could not import this JSON file.');}};
  const share=async()=>{const url=location.origin+location.pathname+'#r='+LZString.compressToEncodedURIComponent(JSON.stringify(data));try{await navigator.clipboard.writeText(url);setNotice('Share link copied. Anyone with the link can read its resume data.');}catch{prompt('Copy share link',url);}};
  const addExperience=()=>update('experience',[...data.experience,{id:uid(),company:'',role:'',location:'',start:'',end:'',current:false,bullets:''}]);
@@ -51,8 +55,21 @@ export default function ResumeEditor(){
  const jobTerms=[...new Set((data.jobDescription||'').toLowerCase().match(/[a-z][a-z+#.-]{2,}/g)||[])].filter(x=>!['with','and','the','for','from','you','your','our','are','will','have','has','this','that','years','work','team','ability','skills','role','about','who','all','can','not','their','they','what','into','across','using','including','such','other'].includes(x));
  const matchedTerms=jobTerms.filter(x=>resumeText.includes(x));
  const makeCover=()=>{const company=(data.jobDescription||'').match(/(?:company|at)\s*:?\s*([A-Z][\w&.-]+(?:\s+[A-Z][\w&.-]+){0,2})/)?.[1]||'[Company Name]';setCoverLetter((data.fullName||'[Your Name]')+'\n'+(data.email||'[Email]')+' · '+(data.phone||'[Phone]')+'\n\n'+new Date().toLocaleDateString()+'\n\nHiring Manager\n'+company+'\n\nDear Hiring Manager,\n\nI am excited to apply for the '+(data.targetJob||data.headline||'[Target Role]')+' position. '+(data.summary||'I bring relevant experience and a strong commitment to delivering thoughtful, measurable results.')+'\n\nIn my recent experience, '+(data.experience[0]?.bullets?.split('\n')[0]||'I have developed skills that align with the needs of this role')+'. I would welcome the opportunity to bring my experience in '+(data.skills||'my core skills')+' to your team and contribute to your goals.\n\nThank you for your time and consideration. I look forward to discussing how I can contribute.\n\nSincerely,\n'+(data.fullName||'[Your Name]'));};
- const printResume=()=>{const cleanup=()=>document.body.classList.remove('resume-print-mode');document.body.classList.add('resume-print-mode');window.addEventListener('afterprint',cleanup,{once:true});window.print();window.setTimeout(cleanup,60000);};
- const downloadText=(name:string,content:string)=>{const u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);};
+ const printResume=()=>{
+  const resume=document.getElementById('resume-to-print');
+  if(!resume){setNotice('Open the Preview tab before printing your resume.');return;}
+  const cleanup=()=>document.body.classList.remove('resume-print-mode');
+  document.body.classList.add('resume-print-mode');
+  window.addEventListener('afterprint',cleanup,{once:true});
+  // Wait for the preview and its styles to finish painting before opening print.
+  window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>window.print()));
+  window.setTimeout(cleanup,120000);
+ };
+ const downloadText=(name:string,content:string)=>{
+  const u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(u),1000);
+ };
  const patch=<K extends 'experience'|'education'|'projects'|'certifications'>(key:K,id:string,p:Partial<ResumeData[K][number]>)=>update(key,data[key].map(x=>x.id===id?{...x,...p}:x) as ResumeData[K]);
  const remove=(key:'experience'|'education'|'projects'|'certifications',id:string)=>update(key,data[key].filter(x=>x.id!==id) as never);
  const move=(i:number,dir:-1|1)=>{const a=[...data.sectionOrder],j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];update('sectionOrder',a);};
