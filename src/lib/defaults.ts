@@ -2,6 +2,7 @@ import type {ResumeData,Region} from './types';
 export const regions:Region[]=['US','UK','Canada','EU','DACH','India','APAC','Middle East'];
 export function createResume(region:Region='US'):ResumeData{return {
  id:crypto.randomUUID(),title:'My resume',region,template:'modern',accent:'#4f46e5',font:'DM Sans',
+ photo:'',showPhoto:false,photoPosition:'right',pageSize:region==='India'||region==='EU'||region==='DACH'?'A4':'Letter',targetJob:'',jobDescription:'',
  fullName:'Alex Morgan',headline:'Product Designer',email:'alex.morgan@email.com',phone:'+1 555 010 2040',location:'New York, NY',website:'alexmorgan.design',linkedin:'linkedin.com/in/alexmorgan',
  summary:'Product designer with 6+ years of experience turning complex problems into intuitive digital experiences. Skilled at partnering with engineering and research teams to ship accessible, measurable products.',nationality:'',workPermit:'',languages:'English — Native',educationScale:region==='India'?'cgpa':'gpa',
  education:[{id:crypto.randomUUID(),school:'University of Design',degree:'B.A. Interaction Design',location:'New York, NY',start:'2015',end:'2019',score:'',details:'Graduated with distinction'}],
