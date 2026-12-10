@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "clean": "node -e \"for (const path of ['dist', '.astro']) require('node:fs').rmSync(path, { recursive: true, force: true })\""
+    "clean": "node -e \"for (const path of ['dist', '.astro']) require('node:fs').rmSync(path, { recursive: true, force: true })\"",
+    "test": "npm run check && npm run build"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
@@ -18,7 +19,8 @@
     "lz-string": "^1.5.0",
     "pdfjs-dist": "^4.10.38",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "mammoth": "^1.9.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.10",
