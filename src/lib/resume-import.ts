@@ -130,7 +130,13 @@ export async function extractResumeText(file: File): Promise<string> {
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
       const page = await pdf.getPage(pageNumber);
       const content = await page.getTextContent();
-      pages.push(content.items.map(item => 'str' in item ? item.str : '').join(' '));
+      const rows = new Map<number, string[]>();
+      for (const item of content.items) {
+        if (!('str' in item) || !item.str.trim()) continue;
+        const y = Math.round(item.transform[5] / 3) * 3;
+        rows.set(y, [...(rows.get(y) ?? []), item.str]);
+      }
+      pages.push([...rows.entries()].sort((a, b) => b[0] - a[0]).map(([, parts]) => parts.join(' ')).join('\n'));
     }
     return pages.join('\n');
   }
