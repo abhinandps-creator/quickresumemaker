@@ -8,8 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "clean": "node -e \"for (const path of ['dist', '.astro']) require('node:fs').rmSync(path, { recursive: true, force: true })\"",
-    "test": "npm run check && npm run build"
+    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; for (const path of ['dist', '.astro']) rmSync(path, { recursive: true, force: true });\"",
+    "test": "npm run clean && npm run check && npm run build"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
