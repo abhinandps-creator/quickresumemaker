@@ -2,6 +2,7 @@ export type Region='US'|'UK'|'Canada'|'EU'|'DACH'|'India'|'APAC'|'Middle East';
 export type TemplateId='modern'|'classic'|'compact';
 export interface ResumeData {
  id:string; title:string; region:Region; template:TemplateId; accent:string; font:string;
+ photo?:string; showPhoto?:boolean; photoPosition?:'left'|'right'; pageSize?:'A4'|'Letter'; targetJob?:string; jobDescription?:string;
  fullName:string; headline:string; email:string; phone:string; location:string; website:string; linkedin:string;
  summary:string; nationality:string; workPermit:string; languages:string; educationScale:'percentage'|'cgpa'|'gpa';
  education:{id:string;school:string;degree:string;location:string;start:string;end:string;score:string;details:string}[];
