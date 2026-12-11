@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickresume-static-v8';
+const CACHE_NAME = 'quickresume-static-v9';
 const APP_SHELL = [
   '/',
   '/builder/',
