@@ -31,6 +31,13 @@ const structuredData = {
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google tag (GTM-NLPKVWVM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLPKVWVM"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
@@ -83,6 +90,8 @@ const structuredData = {
     </script>
   </head>
   <body>
+    <!-- Google tag (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NLPKVWVM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <slot />
     <footer class="border-t border-slate-200 bg-white px-5 py-10 text-slate-600">
       <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-[1.3fr_1fr]">
