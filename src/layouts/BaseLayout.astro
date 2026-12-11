@@ -35,9 +35,10 @@ const structuredData = {
     <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MWMDQCLC"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'GTM-MWMDQCLC');
+      window.dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
     </script>
     <!-- End Google tag -->
 <meta charset="UTF-8" />
