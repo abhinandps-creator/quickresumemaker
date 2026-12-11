@@ -15,3 +15,16 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run test
+
+      - name: Verify Google tag is present in production build
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const html = readFileSync('dist/index.html', 'utf8');
+          const headers = readFileSync('dist/_headers', 'utf8');
+          const id = 'GTM-NLPKVWVM';
+          if (!html.includes('https://www.googletagmanager.com/gtm.js?id=' + id)) throw new Error('GTM loader missing from built homepage');
+          if (!html.includes('https://www.googletagmanager.com/ns.html?id=' + id)) throw new Error('GTM noscript fallback missing from built homepage');
+          if (!headers.includes('https://www.googletagmanager.com')) throw new Error('CSP does not allow Google Tag Manager');
+          console.log('Verified GTM loader, fallback and CSP in dist output.');
+          NODE
