@@ -24,7 +24,7 @@ jobs:
           const headers = readFileSync('dist/_headers', 'utf8');
           const id = 'GTM-MWMDQCLC';
           if (!html.includes(id) || !html.includes('https://www.googletagmanager.com/gtm.js?id=')) throw new Error('GTM loader or container ID missing from built homepage');
-          if (!html.includes("gtag('config', '" + id + "')") || !html.includes('window.dataLayer = window.dataLayer || []')) throw new Error('Google tag initialization missing from built homepage');
+          if (!html.includes("window.dataLayer.push") || !html.includes("event: 'gtm.js'") || !html.includes("'gtm.start'")) throw new Error('Google Tag Manager dataLayer bootstrap missing from built homepage');
           if (!html.includes('https://www.googletagmanager.com/ns.html?id=') || !html.includes(id)) throw new Error('GTM noscript fallback or container ID missing from built homepage');
           if (!headers.includes('https://www.googletagmanager.com')) throw new Error('CSP does not allow Google Tag Manager');
           console.log('Verified Google Tag Manager in dist output.');
