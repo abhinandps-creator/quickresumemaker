@@ -16,6 +16,15 @@ const content = `# QuickResumeMaker
 - [Career workspace](https://quickresumemaker.online/workspace/): Track job applications and interview notes in browser storage.
 - [Career tools](https://quickresumemaker.online/career-tools/): Use interview preparation and career calculators.
 
+## Role-specific resume guides
+
+- https://quickresumemaker.online/resume-for-data-analyst/
+- https://quickresumemaker.online/resume-for-marketing-manager/
+- https://quickresumemaker.online/resume-for-product-manager/
+- https://quickresumemaker.online/resume-for-project-manager/
+- https://quickresumemaker.online/resume-for-software-engineer/
+- https://quickresumemaker.online/resume-for-ux-designer/
+
 ## About the project
 
 - Creator: Abhinand PS
