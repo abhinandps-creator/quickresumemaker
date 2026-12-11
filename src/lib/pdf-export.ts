@@ -60,7 +60,7 @@ export function downloadResumePdf(data: ResumeData) {
       for (const item of data.experience) {
         writeText(item.role, 9.5, { bold: true, gap: 0.5 });
         writeText([item.company, item.location, [item.start, item.current ? 'Present' : item.end].filter(Boolean).join(' – ')].filter(Boolean).join('  |  '), 8, { color: [90, 99, 112], gap: 1 });
-        for (const bullet of item.bullets.split('\\n').map(x => x.trim()).filter(Boolean)) writeText('• ' + bullet, 8.5, { gap: 0.5 });
+        for (const bullet of item.bullets.split('\n').map(x => x.trim()).filter(Boolean)) writeText('• ' + bullet, 8.5, { gap: 0.5 });
         y += 2;
       }
     } else if (key === 'education' && data.education.length) {
