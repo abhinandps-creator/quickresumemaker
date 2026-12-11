@@ -27,5 +27,8 @@ jobs:
           if (!html.includes("gtag('config', '" + id + "')") || !html.includes('window.dataLayer = window.dataLayer || []')) throw new Error('Google tag initialization missing from built homepage');
           if (!html.includes('https://www.googletagmanager.com/ns.html?id=') || !html.includes(id)) throw new Error('GTM noscript fallback or container ID missing from built homepage');
           if (!headers.includes('https://www.googletagmanager.com')) throw new Error('CSP does not allow Google Tag Manager');
-          console.log('Verified GTM loader, fallback and CSP in dist output.');
+          const adsterra = 'https://bellnewyork.org/14/aee0e2dfe9de7960649b2695a20eef3b';
+          if (!html.includes(adsterra)) throw new Error('Adsterra Social Bar script missing from built homepage');
+          if (!headers.includes('https://bellnewyork.org')) throw new Error('CSP does not allow the Adsterra Social Bar script host');
+          console.log('Verified GTM and Adsterra scripts and CSP permissions in dist output.');
           NODE
