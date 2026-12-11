@@ -22,7 +22,7 @@ jobs:
           import { readFileSync } from 'node:fs';
           const html = readFileSync('dist/index.html', 'utf8');
           const headers = readFileSync('dist/_headers', 'utf8');
-          const id = 'GTM-NLPKVWVM';
+          const id = 'GTM-MWMDQCLC';
           if (!html.includes(id) || !html.includes('https://www.googletagmanager.com/gtm.js?id=')) throw new Error('GTM loader or container ID missing from built homepage');
           if (!html.includes('https://www.googletagmanager.com/ns.html?id=') || !html.includes(id)) throw new Error('GTM noscript fallback or container ID missing from built homepage');
           if (!headers.includes('https://www.googletagmanager.com')) throw new Error('CSP does not allow Google Tag Manager');
