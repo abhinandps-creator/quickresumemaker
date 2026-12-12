@@ -1,4 +1,0 @@
-# QuickResumeMaker ads.txt
-# Add the exact seller declaration supplied by your Google AdSense account before enabling AdSense.
-# Required format: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-# Do not publish a placeholder publisher ID.
