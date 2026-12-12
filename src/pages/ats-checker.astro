@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AtsAnalyzer from '../components/AtsAnalyzer';
+import ToolEducation from '../components/ToolEducation.astro';
 ---
 <BaseLayout title="Free ATS Resume Match Checker | QuickResumeMaker" description="Compare your resume with a job description using a private, client-side ATS-style keyword and structure checker.">
-<AtsAnalyzer client:load/>
+<AtsAnalyzer client:load/><ToolEducation tool="ats"/>
 </BaseLayout>
