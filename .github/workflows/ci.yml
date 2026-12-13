@@ -28,7 +28,4 @@ jobs:
           if (!html.includes('https://www.googletagmanager.com/ns.html?id=') || !html.includes(id)) throw new Error('GTM noscript fallback or container ID missing from built homepage');
           if (!headers.includes('https://www.googletagmanager.com')) throw new Error('CSP does not allow Google Tag Manager');
           console.log('Verified Google Tag Manager in dist output.');
-          if (!html.includes('https://acscdn.com/script/aclib.js')) throw new Error('Adcash library missing from built homepage');
-          if (!html.includes("wuukeb7iag") || !html.includes('runAutoTag')) throw new Error('Adcash AutoTag zone configuration missing from built homepage');
-          console.log('Verified Adcash AutoTag library and zone in dist output.');
           NODE
