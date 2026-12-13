@@ -42,26 +42,11 @@ const structuredData = {
     </script>
     <!-- End Google tag -->
     <!-- Adcash auto-tag -->
-    <script is:inline id="aclib" type="text/javascript" src="https://acscdn.com/script/aclib.js"></script>
+    <script is:inline id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
     <script is:inline type="text/javascript">
-      (() => {
-        const startAdcash = () => {
-          if (!window.aclib || typeof window.aclib.runAutoTag !== 'function') {
-            console.warn('Adcash library loaded without runAutoTag; check the acscdn.com request.');
-            return;
-          }
-          try {
-            window.aclib.runAutoTag({ zoneId: 'wuukeb7iag' });
-          } catch (error) {
-            console.error('Adcash AutoTag initialization failed:', error);
-          }
-        };
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', startAdcash, { once: true });
-        } else {
-          startAdcash();
-        }
-      })();
+      aclib.runAutoTag({
+        zoneId: 'wuukeb7iag',
+      });
     </script>
     <!-- End Adcash auto-tag -->
 <meta charset="UTF-8" />
