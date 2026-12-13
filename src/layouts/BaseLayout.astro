@@ -46,15 +46,20 @@ const structuredData = {
     <script is:inline type="text/javascript">
       (() => {
         const startAdcash = () => {
-          if (window.aclib && typeof window.aclib.runAutoTag === 'function') {
+          if (!window.aclib || typeof window.aclib.runAutoTag !== 'function') {
+            console.warn('Adcash library loaded without runAutoTag; check the acscdn.com request.');
+            return;
+          }
+          try {
             window.aclib.runAutoTag({ zoneId: 'wuukeb7iag' });
+          } catch (error) {
+            console.error('Adcash AutoTag initialization failed:', error);
           }
         };
-        const library = document.getElementById('aclib');
-        if (window.aclib && typeof window.aclib.runAutoTag === 'function') {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', startAdcash, { once: true });
+        } else {
           startAdcash();
-        } else if (library) {
-          library.addEventListener('load', startAdcash, { once: true });
         }
       })();
     </script>
