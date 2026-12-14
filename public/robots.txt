@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /404
+
+# Allow Google AdSense crawlers to fetch the site and ads.txt.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
+Sitemap: https://quickresumemaker.online/sitemap.xml
