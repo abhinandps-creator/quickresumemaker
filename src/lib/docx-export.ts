@@ -13,7 +13,7 @@ export async function downloadResumeDocx(data: ResumeData): Promise<void> {
     addHeading('Experience');
     for (const item of data.experience) {
       addText([item.role, item.company, item.location, item.start + ' – ' + (item.current ? 'Present' : item.end)].filter(Boolean).join(' | '), true);
-      for (const bullet of item.bullets.split('\n').filter(Boolean)) children.push(new Paragraph({ text: bullet, bullet: { indent: 360 }, spacing: { after: 50 } }));
+      for (const bullet of item.bullets.split('\n').filter(Boolean)) children.push(new Paragraph({ text: bullet, bullet: { level: 0 }, spacing: { after: 50 } }));
     }
   }
   if (data.education.length) {
