@@ -6,6 +6,6 @@ export const GET: APIRoute = () => new Response(
     'Allow: /',
     'Sitemap: https://quickresumemaker.online/sitemap.xml',
     ''
-  ].join('\\n'),
+  ].join('\n'),
   { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } }
 );

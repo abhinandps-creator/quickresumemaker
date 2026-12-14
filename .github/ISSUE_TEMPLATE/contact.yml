@@ -1,7 +1,6 @@
 name: Contact and product feedback
 description: Send a question, report a bug or suggest an improvement to QuickResumeMaker.
 title: "[Contact] "
-labels: ["support"]
 body:
   - type: markdown
     attributes:
