@@ -1,2 +1,5 @@
 /resume-builder /builder/ 301
 /cv-maker /builder/ 301
+
+# Canonical host: root domain
+https://www.quickresumemaker.online/* https://quickresumemaker.online/:splat 301!
