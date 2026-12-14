@@ -4,7 +4,6 @@ export const GET: APIRoute = () => new Response(
   [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /404',
     'Sitemap: https://quickresumemaker.online/sitemap.xml',
     ''
   ].join('\n'),

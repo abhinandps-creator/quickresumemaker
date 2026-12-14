@@ -1,5 +1,4 @@
 ---
-const { tool } = Astro.props;
 const content = {
   builder: {
     title: 'How to build a clear, recruiter-friendly resume',
@@ -32,8 +31,9 @@ const content = {
     faqs: [['Are my notes uploaded?','The STAR notes and related career-tool inputs are stored locally in this browser for the core workflow.'],['What does STAR mean?','Situation, Task, Action and Result. The structure helps you explain context, your own actions and the outcome.'],['Should I memorize answers?','Prepare key points and examples rather than memorizing a script. Natural, specific answers are easier to adapt to follow-up questions.'],['Can these tools guarantee interview success?','No. They support preparation and organization but cannot predict an interviewer’s decision or guarantee an offer.']]
   }
 };
+const tool = Astro.props.tool as keyof typeof content;
 const item = content[tool] ?? content.builder;
-const schema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:item.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})) };
+const schema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:item.faqs.map(([q,a]: [string,string])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})) };
 ---
 <section class="mx-auto max-w-5xl px-5 py-14 sm:px-8" aria-labelledby="tool-guide-title">
   <div class="mx-auto max-w-3xl">
@@ -41,7 +41,7 @@ const schema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:
     <h2 id="tool-guide-title" class="mt-3 text-3xl font-black tracking-tight text-slate-900">{item.title}</h2>
     <p class="mt-4 leading-8 text-slate-600">{item.intro}</p>
     <h3 class="mt-8 text-xl font-extrabold">Step-by-step guide and best practices</h3>
-    <ol class="mt-4 list-decimal space-y-4 pl-6 leading-7 text-slate-600">{item.steps.map(step=><li>{step}</li>)}</ol>
+    <ol class="mt-4 list-decimal space-y-4 pl-6 leading-7 text-slate-600">{item.steps.map((step: string)=><li>{step}</li>)}</ol>
     <h3 class="mt-10 text-xl font-extrabold">Local processing and browser storage</h3>
     <p class="mt-3 leading-7 text-slate-600">QuickResumeMaker is designed around browser-based workflows. Resume drafts are saved in IndexedDB with a localStorage fallback; the application tracker and interview notes use localStorage. Supported document parsing and text comparison happen in the browser. This means your work is normally tied to the browser profile and device where you created it, rather than being automatically synchronized to an account. Anyone using the same unlocked browser profile may be able to access locally saved information. Use a device you control, lock your screen, and clear site data only after exporting anything you want to keep.</p>
     <p class="mt-3 leading-7 text-slate-600">There are important exceptions to understand. When you deliberately create a resume share link, resume data is encoded into the URL; anyone who obtains that URL may be able to read the information. Website hosting, analytics, and advertising services may also process ordinary technical or cookie data under their own policies. Do not put passwords, government identifiers or confidential employer information into these tools.</p>

@@ -8,7 +8,7 @@ export function downloadResumePdf(data: ResumeData) {
   const margin = 14;
   const contentWidth = pageWidth - margin * 2;
   const accent = /^#[0-9a-f]{6}$/i.test(data.accent) ? data.accent : '#4f46e5';
-  const rgb = [1, 3, 5].map(i => parseInt(accent.slice(i, i + 2), 16));
+  const rgb: [number, number, number] = [parseInt(accent.slice(1, 3), 16), parseInt(accent.slice(3, 5), 16), parseInt(accent.slice(5, 7), 16)];
   let y = margin;
 
   const ensureSpace = (height: number) => {
@@ -17,11 +17,11 @@ export function downloadResumePdf(data: ResumeData) {
       y = margin;
     }
   };
-  const writeText = (value: string, size = 9, options: { bold?: boolean; color?: number[]; gap?: number } = {}) => {
+  const writeText = (value: string, size = 9, options: { bold?: boolean; color?: [number, number, number]; gap?: number } = {}) => {
     if (!value?.trim()) return;
     doc.setFont('helvetica', options.bold ? 'bold' : 'normal');
     doc.setFontSize(size);
-    doc.setTextColor(...(options.color || [35, 42, 55]));
+    doc.setTextColor(...(options.color || ([35, 42, 55] as [number, number, number])));
     const lines = doc.splitTextToSize(value.trim(), contentWidth) as string[];
     const lineHeight = size * 0.42;
     ensureSpace(lines.length * lineHeight + (options.gap ?? 1));

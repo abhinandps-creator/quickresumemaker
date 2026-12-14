@@ -1,0 +1,38 @@
+name: Contact and product feedback
+description: Send a question, report a bug or suggest an improvement to QuickResumeMaker.
+title: "[Contact] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contacting QuickResumeMaker. This form creates a **public GitHub issue**. Do not include a resume, phone number, address, passwords or other sensitive personal information.
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: What do you need help with?
+      options:
+        - Product question
+        - Bug report
+        - Accessibility feedback
+        - Feature suggestion
+        - Privacy question
+    validations:
+      required: true
+  - type: input
+    id: page_url
+    attributes:
+      label: Page URL (if relevant)
+      placeholder: https://quickresumemaker.online/builder/
+  - type: textarea
+    id: details
+    attributes:
+      label: How can we help?
+      description: Describe the issue or suggestion without sharing personal resume details.
+      placeholder: Tell us what happened and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device (optional)
+      placeholder: Chrome on Windows, Safari on iPhone, etc.

@@ -8,6 +8,9 @@ const routes = [
   ['/import/', '0.8'],
   ['/workspace/', '0.8'],
   ['/career-tools/', '0.8'],
+  ['/guides/fresher-resume-tips/', '0.8'],
+  ['/guides/ats-resume-checklist/', '0.8'],
+  ['/guides/software-engineer-resume-guide/', '0.8'],
   ['/resume-for-data-analyst/', '0.7'],
   ['/resume-for-marketing-manager/', '0.7'],
   ['/resume-for-product-manager/', '0.7'],
@@ -15,9 +18,9 @@ const routes = [
   ['/resume-for-software-engineer/', '0.7'],
   ['/resume-for-ux-designer/', '0.7'],
   ['/about/', '0.6'],
-  ['/privacy/', '0.4'],
-  ['/terms/', '0.4'],
-  ['/contact/', '0.4']
+  ['/privacy-policy/', '0.5'],
+  ['/terms/', '0.5'],
+  ['/contact/', '0.5']
 ] as const;
 
 export const GET: APIRoute = () => {
