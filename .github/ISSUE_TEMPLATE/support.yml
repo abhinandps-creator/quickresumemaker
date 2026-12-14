@@ -1,0 +1,43 @@
+name: Contact and support
+description: Send a product question, bug report or accessibility request to the QuickResumeMaker maintainer.
+title: "[Support] "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public support form. **Do not include your resume, phone number, home address, passwords, identity documents, private job-search notes or other sensitive information.** Describe the issue without personal data.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What do you need help with?
+      options:
+        - Resume builder
+        - PDF or DOCX export
+        - ATS checker
+        - Resume import
+        - Job tracker or career tools
+        - Accessibility
+        - Privacy question
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page URL (optional)
+      description: Enter the page where you noticed the issue.
+      placeholder: https://quickresumemaker.online/builder/
+  - type: textarea
+    id: details
+    attributes:
+      label: How can we help?
+      description: Describe what you expected and what happened. Remove personal information.
+      placeholder: Steps to reproduce or your question...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device (optional)
+      placeholder: Chrome on Android, Firefox on Windows, etc.

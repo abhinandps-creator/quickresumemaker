@@ -8,6 +8,10 @@ const routes = [
   ['/import/', '0.8'],
   ['/workspace/', '0.8'],
   ['/career-tools/', '0.8'],
+  ['/guides/', '0.8'],
+  ['/guides/fresher-resume-tips/', '0.7'],
+  ['/guides/ats-resume-checklist/', '0.7'],
+  ['/guides/software-engineer-resume-guide/', '0.7'],
   ['/resume-for-data-analyst/', '0.7'],
   ['/resume-for-marketing-manager/', '0.7'],
   ['/resume-for-product-manager/', '0.7'],
@@ -15,7 +19,8 @@ const routes = [
   ['/resume-for-software-engineer/', '0.7'],
   ['/resume-for-ux-designer/', '0.7'],
   ['/about/', '0.6'],
-  ['/privacy/', '0.4'],
+  ['/privacy-policy/', '0.5'],
+  ['/privacy/', '0.3'],
   ['/terms/', '0.4'],
   ['/contact/', '0.4']
 ] as const;
