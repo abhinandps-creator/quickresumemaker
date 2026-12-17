@@ -1,18 +1,26 @@
 User-agent: *
 Allow: /
-Allow: /ads.txt
+Disallow: /404
 
 User-agent: Googlebot
 Allow: /
-Allow: /ads.txt
-Disallow: /404
 
-# Allow Google AdSense crawlers to fetch the site and ads.txt.
-User-agent: Mediapartners-Google
+User-agent: Bingbot
 Allow: /
-Allow: /ads.txt
 
-User-agent: Google-Display-Ads-Bot
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://quickresumemaker.online/sitemap.xml

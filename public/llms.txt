@@ -1,0 +1,41 @@
+# QuickResumeMaker
+
+> Free browser-based resume builder and career preparation tools. Core editing and supported document processing run on the user's device. No account is required for core tools.
+
+## Main tools
+- [Resume builder](https://quickresumemaker.online/builder/)
+- [ATS-style checker](https://quickresumemaker.online/ats-checker/): heuristic comparison, not an employer ATS score.
+- [Resume importer](https://quickresumemaker.online/import/): supported PDF, DOCX and TXT extraction locally.
+- [Career workspace](https://quickresumemaker.online/workspace/): browser-based job application notes.
+
+## Resume guides
+- [Free ATS Resume Checker](https://quickresumemaker.online/ats-resume-checker-free/)
+- [Software Engineer Resume for Freshers](https://quickresumemaker.online/fresher-software-engineer-resume-template/)
+- [Nursing and Healthcare Resume Builder](https://quickresumemaker.online/nursing-healthcare-resume-builder/)
+- [One-Page Executive CV Maker](https://quickresumemaker.online/one-page-executive-cv-maker/)
+- [Offline Resume Summary Writer](https://quickresumemaker.online/resume-summary-generator-offline/)
+- [Free Cover Letter Builder Without Signup](https://quickresumemaker.online/cover-letter-builder-no-signup/)
+- [Google Docs ATS Resume Format Guide](https://quickresumemaker.online/google-docs-ats-resume-format/)
+- [Student Internship Resume Builder](https://quickresumemaker.online/internship-resume-for-students/)
+- [Career Gap Resume Template and Guide](https://quickresumemaker.online/career-gap-resume-template/)
+- [Free Resume Builder Alternative Without a Download Paywall](https://quickresumemaker.online/zety-free-alternative-no-paywall/)
+- [Entry-Level Data Analyst Resume](https://quickresumemaker.online/resume-for-data-analyst-entry-level/)
+- [Customer Service Resume Builder](https://quickresumemaker.online/resume-for-customer-service/)
+- [Accountant Resume Builder](https://quickresumemaker.online/resume-for-accountant/)
+- [Career Change Resume Builder](https://quickresumemaker.online/resume-for-career-change/)
+- [Remote Job Resume Builder](https://quickresumemaker.online/resume-for-remote-jobs/)
+- [Computer Science Internship Resume](https://quickresumemaker.online/resume-for-internship-computer-science/)
+- [Sales Representative Resume Builder](https://quickresumemaker.online/resume-for-sales-representative/)
+- [Teacher Resume Builder](https://quickresumemaker.online/resume-for-teachers/)
+- [Graphic Designer Resume Builder](https://quickresumemaker.online/resume-for-graphic-designer/)
+- [Business Analyst Resume Builder](https://quickresumemaker.online/resume-for-business-analyst/)
+
+## Policies
+- https://quickresumemaker.online/about/
+- https://quickresumemaker.online/privacy-policy/
+- https://quickresumemaker.online/terms-of-service/
+- https://quickresumemaker.online/disclaimer/
+- https://quickresumemaker.online/contact/
+
+## Accuracy and privacy
+ATS checks are heuristic text comparisons, not employer ATS results. No template guarantees employment. Resume drafts may be stored in browser storage. Optional share links can expose encoded content to anyone who obtains the link.

@@ -2,6 +2,26 @@ import type { APIRoute } from 'astro';
 
 const site = 'https://quickresumemaker.online';
 const routes = [
+  ['/ats-resume-checker-free/', '0.7'],
+  ['/fresher-software-engineer-resume-template/', '0.7'],
+  ['/nursing-healthcare-resume-builder/', '0.7'],
+  ['/one-page-executive-cv-maker/', '0.7'],
+  ['/resume-summary-generator-offline/', '0.7'],
+  ['/cover-letter-builder-no-signup/', '0.7'],
+  ['/google-docs-ats-resume-format/', '0.7'],
+  ['/internship-resume-for-students/', '0.7'],
+  ['/career-gap-resume-template/', '0.7'],
+  ['/zety-free-alternative-no-paywall/', '0.7'],
+  ['/resume-for-data-analyst-entry-level/', '0.7'],
+  ['/resume-for-customer-service/', '0.7'],
+  ['/resume-for-accountant/', '0.7'],
+  ['/resume-for-career-change/', '0.7'],
+  ['/resume-for-remote-jobs/', '0.7'],
+  ['/resume-for-internship-computer-science/', '0.7'],
+  ['/resume-for-sales-representative/', '0.7'],
+  ['/resume-for-teachers/', '0.7'],
+  ['/resume-for-graphic-designer/', '0.7'],
+  ['/resume-for-business-analyst/', '0.7'],
   ['/', '1.0'],
   ['/builder/', '0.9'],
   ['/ats-checker/', '0.9'],
@@ -22,6 +42,8 @@ const routes = [
   ['/privacy-policy/', '0.5'],
   ['/privacy/', '0.3'],
   ['/terms/', '0.4'],
+  ['/terms-of-service/', '0.4'],
+  ['/disclaimer/', '0.4'],
   ['/contact/', '0.4']
 ] as const;
 
