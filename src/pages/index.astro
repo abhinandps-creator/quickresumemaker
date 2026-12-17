@@ -1,7 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const homepageFaqs = [
+  {
+    question: 'Is QuickResumeMaker free to use?',
+    answer: 'The core resume and career tools are free to use without creating an account. Optional third-party services, such as website advertising, may use their own technologies.'
+  },
+  {
+    question: 'Where is my resume data stored?',
+    answer: 'Resume drafts are saved in this browser using IndexedDB with a localStorage fallback. Job-tracker and interview notes use localStorage. Data is not automatically synced between devices, so export a backup before clearing browser data.'
+  },
+  {
+    question: 'Can QuickResumeMaker guarantee an ATS pass or interview?',
+    answer: 'No. The builder supports clean, readable layouts and the checker compares resume text with a job description, but employer systems vary. No template or match score can guarantee parsing, an interview, or a job offer.'
+  },
+  {
+    question: 'Can I import and export my resume?',
+    answer: 'The tools support importing selectable-text PDF, DOCX, and TXT content. The resume builder supports PDF and DOCX export, as well as JSON backup. Review exported files before submitting them.'
+  }
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homepageFaqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer }
+  }))
+};
 ---
-<BaseLayout title="QuickResumeMaker – Free Resume Builder & ATS Match Checker" description="Create a polished resume and compare it with job descriptions. Free, private and runs in your browser.">
+<BaseLayout title="Free Resume Builder & ATS Resume Checker | QuickResumeMaker" description="Build a professional resume online for free. Create and export a resume, compare it with a job description, import existing files, and track applications with privacy-first browser tools.">
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 <main class="min-h-screen overflow-hidden bg-[#f7f8fc] text-slate-900">
 <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8"><a href="/" class="text-xl font-black tracking-tight">Quick<span class="text-indigo-600">Resume</span>Maker</a><nav class="hidden items-center gap-7 text-sm font-semibold text-slate-600 md:flex"><a href="/builder/" class="hover:text-indigo-600">Resume builder</a><a href="/ats-checker/" class="hover:text-indigo-600">ATS score</a><a href="/import/" class="hover:text-indigo-600">Import resume</a><a href="/workspace/" class="hover:text-indigo-600">Job tracker</a><a href="/career-tools/" class="hover:text-indigo-600">Career tools</a></nav><a href="/builder/" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-200">Build my resume <span aria-hidden="true">→</span></a></header>
 <section class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:grid-cols-[1.08fr_.92fr] md:pb-28 md:pt-20"><div class="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-indigo-200/50 blur-3xl"></div><div class="relative"><span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white px-3 py-1.5 text-xs font-extrabold text-indigo-700 shadow-sm"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> FREE · NO SIGN-UP · PRIVATE BY DESIGN</span><h1 class="mt-6 max-w-2xl text-5xl font-black leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">Your next job starts with a <span class="text-indigo-600">stronger resume.</span></h1><p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">Create a professional resume, check how it matches a job, and organize your job search — all in one simple workspace.</p><div class="mt-8 flex flex-wrap gap-3"><a href="/builder/" class="rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-xl shadow-indigo-200 transition hover:-translate-y-0.5">✍️ Create a resume</a><a href="/ats-checker/" class="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-extrabold text-slate-700 transition hover:border-indigo-300">🎯 Check my ATS match</a></div><div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-500"><span>🔒 Your data stays on your device</span><span>⚡ Instant browser-based tools</span><span>🌍 Built for global job seekers</span></div></div>

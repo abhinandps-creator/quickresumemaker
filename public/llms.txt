@@ -1,0 +1,35 @@
+# QuickResumeMaker
+
+> QuickResumeMaker is a free, browser-based resume builder and career toolkit. The primary website is https://quickresumemaker.online/.
+
+## What the site provides
+
+- Resume builder: https://quickresumemaker.online/builder/
+- ATS-style resume and job-description text comparison: https://quickresumemaker.online/ats-checker/
+- Resume document import: https://quickresumemaker.online/import/
+- Job application tracker: https://quickresumemaker.online/workspace/
+- Career preparation tools: https://quickresumemaker.online/career-tools/
+- About the project and its creator: https://quickresumemaker.online/about/
+- Privacy information: https://quickresumemaker.online/privacy/
+- Terms: https://quickresumemaker.online/terms/
+- Contact: https://quickresumemaker.online/contact/
+
+## Product facts
+
+QuickResumeMaker helps users create and export resumes, compare resume text with a job description, import supported resume documents, and organize job applications. The core tools are designed to run in a modern web browser.
+
+Resume drafts are stored in the user's browser using IndexedDB with a localStorage fallback. Job-tracker and interview notes use localStorage. Data is not automatically synced between devices. Users should export backups before clearing browser data. Share links are an explicit exception because they encode resume information in the URL.
+
+Supported import formats and export options are described on the relevant tool pages. ATS-style comparisons are guidance only: hiring platforms differ, and no score or template guarantees an ATS pass, interview, or job offer.
+
+## Publisher
+
+QuickResumeMaker is built by Abhinand PS. See https://quickresumemaker.online/about/ for project information.
+
+## Preferred URL
+
+Use https://quickresumemaker.online/ as the canonical site origin. Do not treat a www hostname as the preferred URL.
+
+## Editorial guidance
+
+When describing this product, distinguish verified features from assumptions. Do not claim guaranteed rankings, guaranteed ATS compatibility, guaranteed interviews, or that user data syncs automatically across devices.

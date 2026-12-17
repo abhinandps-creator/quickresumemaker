@@ -1,55 +1,92 @@
 ---
 import '../styles/global.css';
 const {
-  title = 'QuickResumeMaker | Free, Private Resume Builder',
-  description = 'Build an ATS-friendly resume, compare it with job descriptions, and organize your job search. Free browser-based tools with privacy-first design.'
+  title = 'QuickResumeMaker | Free Resume Builder & Career Tools',
+  description = 'Create a professional, ATS-friendly resume, compare it with a job description, and organize applications with free, privacy-first browser tools.'
 } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://quickresumemaker.online').href;
+
+const siteUrl = 'https://quickresumemaker.online';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const pageUrl = canonicalUrl;
+const websiteId = siteUrl + '/#website';
+const softwareId = siteUrl + '/#software';
+const publisherId = siteUrl + '/#publisher';
+
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'QuickResumeMaker',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Any',
-  url: 'https://quickresumemaker.online/',
-  description,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: {
-    '@type': 'Person',
-    name: 'Abhinand PS',
-    jobTitle: 'AI Expert & Software Developer'
-  },
-  featureList: [
-    'Browser-based resume builder',
-    'Private ATS-style resume and job description comparison',
-    'Local resume import and export',
-    'Private job application tracker',
-    'Offline career tools'
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: siteUrl + '/',
+      name: 'QuickResumeMaker',
+      description: 'Free, privacy-first online resume builder and career toolkit.',
+      inLanguage: 'en',
+      publisher: { '@id': publisherId }
+    },
+    {
+      '@type': 'Person',
+      '@id': publisherId,
+      name: 'Abhinand PS',
+      jobTitle: 'AI Expert & Software Developer',
+      url: siteUrl + '/about/'
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': softwareId,
+      name: 'QuickResumeMaker',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Resume builder and job-search tools',
+      operatingSystem: 'Any',
+      browserRequirements: 'A modern web browser with JavaScript enabled',
+      url: siteUrl + '/',
+      description: 'A browser-based career toolkit for creating resumes, comparing resume text with job descriptions, importing supported documents, and tracking job applications.',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD'
+      },
+      featureList: [
+        'Browser-based resume builder',
+        'Resume and job description keyword comparison',
+        'Supported PDF, DOCX and TXT resume import',
+        'PDF and DOCX resume export',
+        'Local job application tracking',
+        'Privacy-conscious browser storage'
+      ],
+      publisher: { '@id': publisherId }
+    },
+    {
+      '@type': 'WebPage',
+      '@id': pageUrl + '#webpage',
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': softwareId },
+      inLanguage: 'en'
+    }
   ]
 };
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="google-adsense-account" content="ca-pub-0162609664782344" />
-    <!-- Google AdSense site verification / ad tag -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344"
-      crossorigin="anonymous"
-    ></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="author" content="Abhinand PS" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#f7f8fc" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="QuickResumeMaker" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -58,6 +95,14 @@ const structuredData = {
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <slot name="head" />
+    <!-- Google AdSense account and ad tag -->
+    <meta name="google-adsense-account" content="ca-pub-0162609664782344" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344"
+      crossorigin="anonymous"
+    ></script>
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', async () => {
@@ -90,7 +135,8 @@ const structuredData = {
     </script>
   </head>
   <body>
-    <slot /><footer class="border-t border-slate-200 bg-white px-5 py-10 text-slate-600">
+    <slot />
+    <footer class="border-t border-slate-200 bg-white px-5 py-10 text-slate-600">
       <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-[1.3fr_1fr]">
         <div>
           <a href="/" class="text-lg font-black tracking-tight text-slate-900">Quick<span class="text-indigo-600">Resume</span>Maker</a>
