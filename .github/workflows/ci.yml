@@ -35,5 +35,17 @@ jobs:
               throw new Error(`Unexpected advertising or tracking host found: ${host}`);
             }
           }
+          const privateRoutes = ['builder', 'ats-checker', 'import', 'workspace', 'career-tools'];
+          for (const route of privateRoutes) {
+            const page = readFileSync(`dist/${route}/index.html`, 'utf8');
+            if (page.includes('adsbygoogle.js') || page.includes('google-adsense-account')) {
+              throw new Error(`Advertising code must not load on private app route: /${route}/`);
+            }
+          }
+          const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+          if (sitemap.includes('/privacy/') || sitemap.includes('/terms-of-service/')) {
+            throw new Error('Sitemap must list canonical policy routes only.');
+          }
           console.log('Verified no known ad-network or tag-manager references in production HTML or CSP.');
+          console.log('Verified private app routes have no AdSense code and policy aliases are excluded from the sitemap.');
           NODE
