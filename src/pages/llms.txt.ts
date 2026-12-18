@@ -40,12 +40,12 @@ The ATS-style match and resume quality scores are heuristic estimates based on t
 
 ## Privacy
 
-Resume drafts and job-tracker entries are stored in browser storage on the user's device. Exported files and share links are user-initiated. Anyone with a resume share link may be able to read the data embedded in that link. See https://quickresumemaker.online/privacy/ for the privacy explanation.
+Resume drafts and job-tracker entries are stored in browser storage on the user's device. Exported files and share links are user-initiated. Anyone with a resume share link may be able to read the data embedded in that link. See https://quickresumemaker.online/privacy-policy/ for the privacy explanation.
 
 ## Policies and project information
 
 - [About](https://quickresumemaker.online/about/)
-- [Privacy](https://quickresumemaker.online/privacy/)
+- [Privacy](https://quickresumemaker.online/privacy-policy/)
 - [Terms](https://quickresumemaker.online/terms/)
 - [Contact and support](https://quickresumemaker.online/contact/)
 - [XML sitemap](https://quickresumemaker.online/sitemap.xml)
