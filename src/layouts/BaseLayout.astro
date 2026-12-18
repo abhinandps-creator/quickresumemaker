@@ -2,7 +2,8 @@
 import '../styles/global.css';
 const {
   title = 'QuickResumeMaker | Free, Private Resume Builder',
-  description = 'Build an ATS-friendly resume, compare it with job descriptions, and organize your job search. Free browser-based tools with privacy-first design.'
+  description = 'Build an ATS-friendly resume, compare it with job descriptions, and organize your job search. Free browser-based tools with privacy-first design.',
+  ads = true
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://quickresumemaker.online').href;
 const structuredData = {
@@ -31,13 +32,8 @@ const structuredData = {
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="google-adsense-account" content="ca-pub-0162609664782344" />
-    <!-- Google AdSense site verification / ad tag -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344"
-      crossorigin="anonymous"
-    ></script>
+{ads && <meta name="google-adsense-account" content="ca-pub-0162609664782344" />}
+    {ads && <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344" crossorigin="anonymous"></script>}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
