@@ -40,9 +40,7 @@ const routes = [
   ['/resume-for-ux-designer/', '0.7'],
   ['/about/', '0.6'],
   ['/privacy-policy/', '0.5'],
-  ['/privacy/', '0.3'],
   ['/terms/', '0.4'],
-  ['/terms-of-service/', '0.4'],
   ['/disclaimer/', '0.4'],
   ['/contact/', '0.4']
 ] as const;
