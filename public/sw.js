@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickresume-static-v15';
+const CACHE_NAME = 'quickresume-static-v16';
 const APP_SHELL = [
   '/',
   '/builder/',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   '/career-tools/',
   '/ats-checker/',
   '/about/',
-  '/privacy/',
+  '/privacy-policy/',
   '/terms/',
   '/contact/',
   '/robots.txt',
