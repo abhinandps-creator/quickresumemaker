@@ -33,7 +33,7 @@
 ## Policies
 - https://quickresumemaker.online/about/
 - https://quickresumemaker.online/privacy-policy/
-- https://quickresumemaker.online/terms-of-service/
+- https://quickresumemaker.online/terms/
 - https://quickresumemaker.online/disclaimer/
 - https://quickresumemaker.online/contact/
 
