@@ -86,14 +86,14 @@ const structuredData = {
     </script>
   </head>
   <body>
-    <slot /><footer class="border-t border-slate-200 bg-white px-5 py-10 text-slate-600">
-      <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-[1.3fr_1fr]">
+    <slot /><footer class="site-footer">
+      <div class="site-footer__grid mx-auto max-w-7xl px-5 sm:px-8">
         <div>
-          <a href="/" class="text-lg font-black tracking-tight text-slate-900">Quick<span class="text-indigo-600">Resume</span>Maker</a>
-          <p class="mt-2 max-w-md text-sm leading-6">Free, private, browser-based resume and career tools. Your resume stays on your device unless you choose to export or share it.</p>
-          <p class="mt-4 text-sm font-semibold text-slate-800">Built by <a class="text-indigo-700 hover:underline" href="/about/">Abhinand PS</a> · AI Expert &amp; Software Developer · In love with technology.</p>
+          <a href="/" class="site-brand">Quick<span class="text-indigo-600">Resume</span>Maker</a>
+          <p class="site-footer__summary mt-2 max-w-md text-sm leading-6">Free, private, browser-based resume and career tools. Your resume stays on your device unless you choose to export or share it.</p>
+          <p class="site-footer__credit mt-4 text-sm font-semibold">Built by <a class="site-footer__author" href="/about/">Abhinand PS</a> · AI Expert &amp; Software Developer · In love with technology.</p>
         </div>
-        <nav aria-label="Footer navigation" class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:justify-self-end">
+        <nav aria-label="Footer navigation" class="site-footer__links grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:justify-self-end">
           <a class="hover:text-indigo-700" href="/builder/">Resume builder</a>
           <a class="hover:text-indigo-700" href="/ats-checker/">ATS checker</a>
           <a class="hover:text-indigo-700" href="/import/">Import resume</a>
@@ -106,7 +106,25 @@ const structuredData = {
           <a class="hover:text-indigo-700" href="/contact/">Contact</a>
         </nav>
       </div>
-      <p class="mx-auto mt-8 max-w-7xl border-t border-slate-100 pt-5 text-xs">© {new Date().getFullYear()} QuickResumeMaker. Free tools for job seekers worldwide.</p>
+      <p class="site-footer__bottom mx-auto mt-8 max-w-7xl border-t pt-5 text-xs">© {new Date().getFullYear()} QuickResumeMaker. Free tools for job seekers worldwide.</p>
     </footer>
+    <script>
+      const navToggle = document.getElementById('mobileNavToggle');
+      const primaryNavigation = document.getElementById('primaryNavigation');
+      if (navToggle && primaryNavigation) {
+        const closeNavigation = () => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          primaryNavigation.classList.remove('is-open');
+        };
+        navToggle.addEventListener('click', () => {
+          const open = navToggle.getAttribute('aria-expanded') !== 'true';
+          navToggle.setAttribute('aria-expanded', String(open));
+          primaryNavigation.classList.toggle('is-open', open);
+        });
+        primaryNavigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNavigation));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNavigation(); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 760) closeNavigation(); });
+      }
+    </script>
   </body>
 </html>
