@@ -32,8 +32,8 @@ const structuredData = {
 <!doctype html>
 <html lang="en">
   <head>
-{ads && <meta name="google-adsense-account" content="ca-pub-0162609664782344" />}
-    {ads && <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0162609664782344" crossorigin="anonymous"></script>}
+{ads &&}
+    {ads &&}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
@@ -84,7 +84,8 @@ const structuredData = {
         });
       }
     </script>
-      </head>
+          <script is:inline src="/cookie-consent.js" defer></script>
+  </head>
   <body>
     <slot /><footer class="border-t border-slate-200 bg-white px-5 py-10 text-slate-600">
       <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-[1.3fr_1fr]">
@@ -108,6 +109,5 @@ const structuredData = {
       </div>
       <p class="mx-auto mt-8 max-w-7xl border-t border-slate-100 pt-5 text-xs">© {new Date().getFullYear()} QuickResumeMaker. Free tools for job seekers worldwide.</p>
     </footer>
-  <script is:inline src="/cookie-consent.js" defer></script>
   </body>
 </html>
