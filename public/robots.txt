@@ -23,4 +23,10 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://quickresumemaker.online/sitemap.xml
